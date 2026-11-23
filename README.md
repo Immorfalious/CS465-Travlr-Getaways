@@ -52,4 +52,3 @@ Open `http://localhost:4200` for the admin app. These are local setup instructio
 I'm keeping this project as the starting point for my CS 499 capstone work. The planned improvements include code organization, input validation, and testing. Those changes are still separate from this version.
 
 Dependency folders and build caches are left out of the repository. Both lockfiles are included so the project dependencies can be installed again.
-

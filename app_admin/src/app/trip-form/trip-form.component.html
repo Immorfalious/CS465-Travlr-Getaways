@@ -1,0 +1,13 @@
+<form #tripForm="ngForm" (ngSubmit)="submit(tripForm)" class="card p-4 shadow-sm">
+<div class="row g-3">
+<div class="col-md-6"><label for="code" class="form-label">Trip Code</label><input id="code" class="form-control" name="code" [(ngModel)]="formTrip.code" required [readonly]="editing"></div>
+<div class="col-md-6"><label for="name" class="form-label">Trip Name</label><input id="name" class="form-control" name="name" [(ngModel)]="formTrip.name" required></div>
+<div class="col-md-6"><label for="length" class="form-label">Length</label><input id="length" class="form-control" name="length" [(ngModel)]="formTrip.length" required></div>
+<div class="col-md-6"><label for="start" class="form-label">Start Date</label><input id="start" type="date" class="form-control" name="start" [(ngModel)]="formTrip.start" required></div>
+<div class="col-md-6"><label for="resort" class="form-label">Resort</label><input id="resort" class="form-control" name="resort" [(ngModel)]="formTrip.resort" required></div>
+<div class="col-md-6"><label for="perPerson" class="form-label">Price Per Person</label><input id="perPerson" class="form-control" name="perPerson" [(ngModel)]="formTrip.perPerson" required></div>
+<div class="col-12"><label for="image" class="form-label">Image Filename</label><input id="image" class="form-control" name="image" [(ngModel)]="formTrip.image" required><div class="form-text">Use a filename from the images folder, like reef1.jpg.</div></div>
+<div class="col-12"><label for="description" class="form-label">Description</label><textarea id="description" class="form-control" rows="5" name="description" [(ngModel)]="formTrip.description" required></textarea></div>
+</div><div class="mt-4"><button type="submit" class="btn btn-primary" [disabled]="tripForm.invalid || saving">{{ saving ? 'Saving...' : (editing ? 'Update Trip' : 'Add Trip') }}</button></div>
+</form>
+
