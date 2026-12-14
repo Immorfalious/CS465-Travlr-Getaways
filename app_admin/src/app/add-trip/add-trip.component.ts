@@ -10,6 +10,7 @@ export class AddTripComponent {
   saving = false;
   error = '';
   constructor(private data: TripDataService, private router: Router) {}
+  // Disable another save while this request runs and show any API error.
   add(trip: Trip): void {
     this.saving = true;
     this.error = '';

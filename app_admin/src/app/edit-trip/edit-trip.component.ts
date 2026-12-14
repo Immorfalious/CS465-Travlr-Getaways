@@ -12,6 +12,7 @@ export class EditTripComponent implements OnInit {
   saving = false;
   error = '';
   constructor(private data: TripDataService, private route: ActivatedRoute, private router: Router) {}
+  // Read the trip code from the URL before loading the form.
   ngOnInit(): void {
     this.code = this.route.snapshot.paramMap.get('code') || '';
     this.data.getTrip(this.code).subscribe({
@@ -19,6 +20,7 @@ export class EditTripComponent implements OnInit {
       error: () => this.error = 'Could not load this trip.'
     });
   }
+  // Keep the current trip code when sending edits to the API.
   update(trip: Trip): void {
     this.saving = true;
     this.error = '';

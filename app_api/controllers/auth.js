@@ -2,10 +2,12 @@ const crypto = require('node:crypto');
 const jwt = require('jsonwebtoken');
 const User = require('../models/user');
 const secret = () => process.env.JWT_SECRET;
+// Store a salted hash rather than the actual account password.
 const hashPassword = password => new Promise((resolve, reject) => {
   const salt = crypto.randomBytes(16).toString('hex');
   crypto.scrypt(password, salt, 64, (err, key) => err ? reject(err) : resolve(`${salt}:${key.toString('hex')}`));
 });
+// Rebuild the password hash using its stored salt before comparing.
 const checkPassword = (password, stored) => new Promise((resolve, reject) => {
   const [salt, hex] = (stored || '').split(':');
   if (!salt || !hex || hex.length !== 128) return resolve(false);
@@ -14,6 +16,7 @@ const checkPassword = (password, stored) => new Promise((resolve, reject) => {
     resolve(crypto.timingSafeEqual(key, Buffer.from(hex, 'hex')));
   });
 });
+// The sign-in token expires after two hours.
 const makeToken = user => jwt.sign({ sub: String(user._id), role: user.role }, secret(), { expiresIn: '2h' });
 const register = async (req, res) => {
   if (!secret()) return res.status(503).json({ message: 'JWT_SECRET is not configured.' });
