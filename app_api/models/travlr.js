@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
-
+// Required fields and unique codes are also checked by Mongoose/MongoDB.
 const tripSchema = new mongoose.Schema({
-  code: { type: String, required: true, index: true },
+  code: { type: String, required: true, unique: true, trim: true },
   name: { type: String, required: true, index: true },
   length: { type: String, required: true },
   start: { type: Date, required: true },
@@ -10,6 +10,5 @@ const tripSchema = new mongoose.Schema({
   image: { type: String, required: true },
   description: { type: String, required: true }
 });
-
 const Trip = mongoose.model('trips', tripSchema);
 module.exports = Trip;
